@@ -4,20 +4,24 @@ cask "mousecape" do
 
   url "https://github.com/alexzielenski/Mousecape/releases/download/#{version}/Mousecape_#{version}.zip"
   name "Mousecape"
-  desc "Cursor Manager for OSX"
+  desc "Cursor theme editor and manager"
   homepage "https://github.com/alexzielenski/Mousecape"
 
   livecheck do
     url :url
+    regex(/\A(\d+)\z/)
     strategy :github_latest
   end
 
+  depends_on :macos
+
+  app "Mousecape.app"
+
   zap trash: [
-    "~/Library/Application Support/Mousecape",
-    "~/Library/Preferences/com.alexzielenski.Mousecape.plist",
     "~/Library/Caches/com.alexzielenski.Mousecape",
+    "~/Library/Preferences/com.alexzielenski.Mousecape.plist",
     "~/Library/Saved Application State/com.alexzielenski.Mousecape.savedState",
   ]
 
-  app "Mousecape.app"
+  caveats "To apply cursor themes automatically at login, choose Mousecape → Install Helper Tool in the app."
 end
