@@ -8,20 +8,21 @@ cask "veilamp" do
   homepage "https://veilamp.com/"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://gitlab.com/wrewtopia-labs-group/Veilamp/-/releases"
+    regex(%r{/releases/v?(\d+(?:\.\d+)+)/downloads/veilamp-macos-arm64\.dmg}i)
+    strategy :page_match
   end
 
   depends_on arch: :arm64
   depends_on :macos
+
+  app "veilamp.app"
 
   zap trash: [
     "~/Library/Application Support/com.veilamp.app",
     "~/Library/Caches/com.veilamp.app",
     "~/Library/HTTPStorages/com.veilamp.app.binarycookies",
     "~/Library/Preferences/com.veilamp.app.plist",
-    "~/Library/WebKit/com.veilamp.app"
+    "~/Library/WebKit/com.veilamp.app",
   ]
-
-  app "veilamp.app"
 end
