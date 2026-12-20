@@ -3,7 +3,6 @@ cask "mousecape" do
   sha256 "969ec7146af527e8900945950e9945f2b15c4eb19ff835f86da6332ec522ffd2"
 
   url "https://github.com/alexzielenski/Mousecape/releases/download/#{version}/Mousecape_#{version}.zip",
-      verified: "github.com/alexzielenski/Mousecape/"
   name "Mousecape"
   desc "Cursor Manager for OSX"
   homepage "https://github.com/alexzielenski/Mousecape"
