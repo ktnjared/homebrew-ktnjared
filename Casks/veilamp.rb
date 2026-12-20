@@ -5,17 +5,24 @@ cask "veilamp" do
   url "https://gitlab.com/wrewtopia-labs-group/Veilamp/-/releases/v#{version}/downloads/veilamp-macos-arm64.dmg",
       verified: "gitlab.com/wrewtopia-labs-group/Veilamp/"
   name "Veilamp"
-  desc "Winamp-inspired music player with peer-to-peer streaming"
+  desc "Winamp-inspired music player with Veilid peer-to-peer streaming"
   homepage "https://veilamp.com/"
 
   livecheck do
-    url "https://gitlab.com/wrewtopia-labs-group/Veilamp/-/releases/permalink/latest"
-    regex(%r{/releases/v?(\d+(?:\.\d+)+)/downloads/veilamp-macos-arm64\.dmg}i)
-    strategy :page_match
+    url :url
+    strategy :github_latest
   end
 
   depends_on arch: :arm64
   depends_on :macos
+
+  zap trash: [
+    "~/Library/Application Support/com.veilamp.app",
+    "~/Library/Caches/com.veilamp.app",
+    "~/Library/HTTPStorages/com.veilamp.app.binarycookies",
+    "~/Library/Preferences/com.veilamp.app.plist",
+    "~/Library/WebKit/com.veilamp.app"
+  ]
 
   app "veilamp.app"
 end
