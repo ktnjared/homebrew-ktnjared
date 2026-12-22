@@ -3,7 +3,6 @@ cask "font-maple-mono-ktn" do
   sha256 :no_check
 
   url "https://github.com/ktnjared/font-maple-mono-ktn/releases/download/v#{version}/KlonMono-NF-CN-ktnjared-v#{version}.zip",
-      verified: "github.com/ktnjared/font-maple-mono-nf-cn-ktnjared/"
   name "Maple Mono KTN"
   desc "Opinionated customization of Maple Mono font with Nerd Fonts"
   homepage "https://github.com/ktnjared/font-maple-mono-ktn"
