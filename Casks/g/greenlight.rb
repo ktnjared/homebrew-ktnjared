@@ -12,9 +12,7 @@ cask "greenlight" do
     strategy :github_latest
   end
 
-  depends_on macos: :monterey
-
-  app "Greenlight.app"
+  no_autobump! because: "XInput broken in 2.4.2"
 
   zap trash: [
     "~/Library/Application Support/Greenlight",
@@ -23,4 +21,8 @@ cask "greenlight" do
     "~/Library/Preferences/com.unknownskl.greenlight.plist",
     "~/Library/Saved Application State/com.unknownskl.greenlight.savedState",
   ]
+
+  depends_on macos: :monteray
+
+  app "Greenlight.app"
 end
