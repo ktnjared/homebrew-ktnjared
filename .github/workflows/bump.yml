@@ -1,0 +1,34 @@
+name: Check for Homebrew updates
+
+on:
+  schedule:
+    - cron: '23 */6 * * *' # Every 6 hours, 2300 UTC
+  workflow_dispatch:
+
+permissions: {}
+concurrency: homebrew-bump
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+
+      - name: Set up Git identity
+        id: git
+        uses: Homebrew/actions/git-user-config@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+
+      - name: Trust this tap
+        run: brew trust ktnjared/ktnjared
+
+      - name: Open pull requests for available updates
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git.outputs.name }}
+          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git.outputs.email }}
+        run: brew bump --no-fork --open-pr --tap=ktnjared/ktnjared
