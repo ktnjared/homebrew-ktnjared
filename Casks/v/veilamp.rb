@@ -1,6 +1,6 @@
 cask "veilamp" do
-  version "0.5.1"
-  sha256 "94a41e53b4cf4fc4f3fede6fd5256861960b21bce1467daebb3d31f85c1d8649"
+  version "0.5.2"
+  sha256 "7015637fcee1f36bbfcb48364c734fa11d3590a31583bc4f1ba409c1c183249d"
 
   url "https://gitlab.com/wrewtopia-labs-group/Veilamp/-/releases/v#{version}/downloads/veilamp-macos-arm64.dmg"
   name "Veilamp"
