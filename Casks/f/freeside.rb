@@ -1,6 +1,6 @@
 cask "freeside" do
-  version "0.3.0"
-  sha256 "086087b255c0ea89a8e9fc68c70b335457c5482e18933c4b398e7529e8e9f760"
+  version "0.3.1"
+  sha256 "a9c2755ec1904d09379a15f34c6ad36aa019fc30061e2cf4fcd73c59461d036f"
 
   url "https://gitlab.com/wrewtopia-labs-group/freeside-releases/-/releases/v#{version}/downloads/freeside-macos-arm64.dmg"
   name "Freeside"
