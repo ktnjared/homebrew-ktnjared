@@ -8,9 +8,14 @@ cask "freeside" do
   homepage "https://labs.wrewtopia.com/software/freeside/"
 
   livecheck do
-    url "https://gitlab.com/wrewtopia-labs-group/freeside-releases/-/releases"
-    regex(%r{/releases/v?(\d+(?:\.\d+)+)/downloads/freeside-macos-arm64\.dmg}i)
-    strategy :page_match
+    url "https://gitlab.com/api/v4/projects/wrewtopia-labs-group%2Ffreeside-releases/releases/permalink/latest"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :json do |release, regex|
+      links = release.dig("assets", "links") || []
+      next unless links.any? { |link| link["direct_asset_url"].to_s.end_with?("/freeside-macos-arm64.dmg") }
+
+      release["tag_name"].to_s[regex, 1]
+    end
   end
 
   depends_on arch: :arm64
