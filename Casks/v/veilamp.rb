@@ -5,7 +5,7 @@ cask "veilamp" do
   url "https://gitlab.com/wrewtopia-labs-group/Veilamp/-/releases/v#{version}/downloads/veilamp-macos-arm64.dmg"
   name "Veilamp"
   desc "Music player with peer-to-peer streaming"
-n  homepage "https://veilamp.com/"
+  homepage "https://veilamp.com/"
 
   livecheck do
     url "https://gitlab.com/api/v4/projects/86817098/releases/permalink/latest"
